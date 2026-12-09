@@ -1,0 +1,160 @@
+'use strict';
+
+(function (root) {
+  // Shapes are painted back to front. Each shape first appears at one drawing step.
+  // Coordinates are shared by the line-art steps and the final colour example.
+  const shape = (step, path, fill, outline = '#503539', width = 2.6) =>
+    ({ step, path, fill, outline, width });
+  const light = (step, path, fill = '#fff8e8') => shape(step, path, fill, null);
+  const line = (step, path, color = '#503539', width = 2.2) =>
+    shape(step, path, null, color, width);
+  const commonStep = ['Colour your cookie', 'Warnai biskuitmu', 'Use the colours here or make your own palette.', 'Pakai warna contoh atau pilih warnamu sendiri.'];
+  const dough = ['#ffda95', '#ce8d48'];
+  const blusher = '#f0a695';
+
+  const candy = {
+    id: 'candy-postie', name: ['Candy Postie', 'Kurir Permen'], accent: '#b52f62', tint: '#fce6ed',
+    detail: ['A pink cookie with a heart-shaped delivery.', 'Biskuit pink pembawa surat berbentuk hati.'],
+    steps: [
+      ['Sketch the pose', 'Sketsa posenya', 'Start with a tilted round head, a little coat shape, and rounded boots.', 'Mulai dari kepala bulat agak miring, bentuk baju kecil, dan sepatu bulat.'],
+      ['Add candy curls and a wink', 'Tambahkan rambut permen dan kedipan', 'Draw three frosting curves. Close one eye and make the other big and shiny.', 'Gambar tiga lengkung seperti krim. Buat satu mata mengedip dan satu mata besar berkilau.'],
+      ['Dress up the courier', 'Gambar baju si kurir', 'Add a scalloped hem, a crossbody strap, and a tiny bow.', 'Tambahkan ujung baju bergelombang, tali tas selempang, dan pita kecil.'],
+      ['Add the heart letter', 'Tambahkan surat hati', 'Draw a tilted envelope in the raised hand. Fold a V across the front and add a heart seal.', 'Gambar amplop miring di tangan yang terangkat. Buat garis lipatan V dan segel hati.'],
+      commonStep,
+    ],
+    art: [
+      shape(1, 'M53 43 Q32 33 26 54 Q13 57 18 75 Q14 91 31 98 Q32 111 51 107 Q64 107 68 91 L80 53Z', ['#f7a7bb', '#b43463'], '#693149'),
+      shape(1, 'M132 38 Q151 32 161 50 Q175 55 171 71 Q180 84 165 92 Q160 109 145 103 L129 90Z', ['#f5aab9', '#bd436e'], '#693149'),
+      line(1, 'M26 62 Q38 61 43 72 M23 86 Q39 80 48 94 M158 47 Q151 57 157 65 M165 78 Q155 78 153 90', '#9b3a5f'),
+      shape(0, 'M69 152 Q62 164 57 173 Q55 182 66 184 Q84 182 94 168 L92 154Z', ['#e8b66c','#b37043']),
+      shape(0, 'M102 157 Q103 175 114 182 Q127 190 133 181 Q135 173 123 168 L122 153Z', ['#e8b66c','#b37043']),
+      shape(2, 'M61 170 Q74 176 85 169 L91 174 Q79 188 65 188 Q54 186 57 180Z', ['#e46d98','#a62d5e']),
+      shape(2, 'M113 175 Q122 175 128 173 Q140 182 129 188 Q117 193 107 182Z', ['#e46d98','#a62d5e']),
+      shape(0, 'M73 107 Q85 100 108 104 Q124 116 134 141 Q143 157 136 167 Q107 180 59 166 Q51 161 57 149Z', ['#fac7cb','#e76c8a']),
+      shape(2, 'M66 137 Q72 153 88 143 Q104 158 118 145 Q129 153 137 150 Q142 162 134 169 Q112 177 91 171 Q73 172 59 166 Q52 163 57 153Z', ['#fff1d5','#f2b4bf']),
+      line(2, 'M73 139 Q81 131 85 121 M118 139 L112 122 M66 161 Q80 168 90 161 M107 165 Q119 169 129 160', '#ac4469'),
+      shape(2, 'M77 107 Q93 122 113 134 L109 141 Q90 128 73 112Z', ['#e4b268','#be7c52']),
+      shape(2, 'M105 133 Q118 136 128 130 L132 146 Q121 155 106 151 Q101 140 105 133Z', ['#ffd17a','#d99059']),
+      shape(2, 'M114 140 Q116 135 120 139 Q125 136 125 141 Q124 145 120 148Z', '#ffe8a7', '#a45456', 1.7),
+      shape(0, 'M66 110 Q54 112 43 128 Q40 135 47 139 Q56 142 64 131 L76 121Z', dough),
+      shape(2, 'M60 113 Q66 108 74 111 L78 121 L69 133 Q63 134 55 127Z', ['#f686a9','#d84a78']),
+      shape(0, 'M113 115 Q123 108 136 93 Q142 86 149 93 Q156 99 147 109 L127 130Z', dough),
+      shape(2, 'M117 110 L104 120 L110 134 Q123 134 133 119 Q129 111 117 110Z', ['#f686a9','#d84a78']),
+      shape(0, 'M45 65 Q47 41 74 33 Q110 25 136 49 Q156 68 142 93 Q126 119 87 115 Q53 112 44 87 Q41 76 45 65Z', dough),
+      shape(1, 'M44 68 Q39 49 60 38 Q78 25 99 32 Q117 25 138 45 Q151 57 143 68 Q135 59 123 58 Q115 77 101 61 Q96 74 88 68 Q78 67 79 52 Q67 65 60 54 Q60 67 44 68Z', ['#f9b7cd','#db5792'], '#8b4265'),
+      line(1, 'M55 49 Q72 38 83 42 M99 43 Q117 35 131 48 M104 52 Q104 56 106 59', '#ffdfeb', 3.3),
+      shape(1, 'M77 30 Q61 18 77 10 Q86 9 94 24 Q101 11 113 17 Q125 28 111 34 L95 36 Q88 33 77 30Z', ['#b0ecd9','#5cb6a3'], '#49716b'),
+      shape(1, 'M89 27 Q94 21 101 25 L102 35 Q95 40 90 35Z', ['#fff1b5','#eaba69'], '#886145', 2),
+      line(1, 'M74 21 L85 25 M112 24 L103 29', '#e1ffee', 2.1),
+      line(1, 'M59 76 Q67 70 75 76 L66 78 L61 82', '#78334d', 3.6),
+      shape(1, 'M109 66 Q123 64 128 79 Q130 91 119 94 Q106 95 102 83 Q99 72 109 66Z', ['#8e356f','#5b274c'], '#fff8ed', 2.6),
+      light(1, 'M110 70 Q114 67 117 71 Q121 75 117 78 Q112 81 109 77 Q107 74 110 70Z', '#fff5fa'),
+      light(1, 'M120 85 a2.2 2.2 0 1 0 0 .1Z', '#ffd0ec'),
+      shape(1, 'M82 85 Q90 88 97 87 Q98 99 91 101 Q84 101 82 85Z', ['#9c4352','#6b2e42'], '#7f3c47', 2),
+      light(1, 'M87 96 Q91 92 95 96 Q93 100 90 100 Q88 100 87 96Z', '#f78b9c'),
+      light(1, 'M54 90 Q60 86 68 90 Q73 94 65 97 Q59 99 54 95Z M126 98 Q132 94 137 97 Q139 101 133 104 Q126 106 125 102Z', blusher),
+      shape(2, 'M80 112 Q76 105 70 109 Q65 117 80 120 Q94 126 93 117 Q91 112 84 116Z', ['#f5a3bd','#d64f83'], '#823b51', 2),
+      shape(3, 'M132 77 L168 65 L179 92 L143 106Z', ['#fff9db','#efcda6'], '#805454'),
+      line(3, 'M132 77 L156 87 L168 65 M143 106 L152 90 M179 92 L160 88', '#b37b75', 2),
+      shape(3, 'M149 85 C145 82 150 77 155 82 C160 75 166 81 161 86 L157 92Z', ['#f28aac','#c74a73'], '#9e4759', 1.8),
+      line(3, 'M176 50 v13 M170 56 h12 M40 27 v10 M35 32 h10 M161 113 v9 M157 117 h8', '#c6894f', 2.5),
+    ],
+  };
+
+  const moon = {
+    id: 'moonlight-baker', name: ['Moonlight Baker', 'Pembuat Kue Rembulan'], accent: '#7248ae', tint: '#eee5fa',
+    detail: ['A lavender baker and a ghost in a teacup.', 'Pembuat kue ungu dengan hantu mungil di cangkir.'],
+    steps: [
+      ['Sketch a small baker', 'Sketsa si pembuat kue', 'Start with a wide round head, a short apron shape, and two little shoes.', 'Mulai dari kepala bulat lebar, bentuk celemek pendek, dan dua sepatu kecil.'],
+      ['Add the moon hat', 'Tambahkan topi rembulan', 'Curve the brim over the face. Make the hat tip curl like a hook, then draw round glasses.', 'Lengkungkan pinggiran topi di atas wajah. Buat ujungnya melengkung seperti kait, lalu gambar kacamata bulat.'],
+      ['Draw the apron and sleeves', 'Gambar celemek dan lengan baju', 'Add a folded collar and a large front pocket. Put a little star on the pocket.', 'Gambar kerah lipat dan saku besar di depan. Tambahkan bintang kecil di sakunya.'],
+      ['Draw the teacup ghost', 'Gambar hantu di cangkir', 'Draw a teacup with a curved handle. Let a wavy ghost float out of it.', 'Gambar cangkir dengan gagang melengkung. Buat hantu bergelombang yang melayang di atasnya.'],
+      commonStep,
+    ],
+    art: [
+      shape(1, 'M54 46 Q38 50 31 82 Q26 110 50 128 Q71 139 130 123 Q149 116 143 91 Q139 57 119 48Z', ['#a281cf','#543775'], '#4f385f'),
+      line(1, 'M42 76 Q39 102 49 109 M135 90 Q140 104 133 111', '#c9a1dd', 2.9),
+      shape(0, 'M61 147 Q66 158 64 169 Q56 174 59 181 Q74 186 88 177 L88 151Z', ['#e8b76b','#bd7951']),
+      shape(0, 'M100 148 L103 174 Q115 184 130 179 Q137 171 123 166 L122 145Z', ['#e8b76b','#bd7951']),
+      shape(2, 'M62 170 Q77 175 87 171 L90 179 Q82 189 62 184 Q55 182 58 177Z', ['#9373be','#593c86'], '#513866'),
+      shape(2, 'M108 170 Q123 173 126 168 Q140 177 129 184 Q117 188 106 181Z', ['#9373be','#593c86'], '#513866'),
+      shape(0, 'M66 106 Q90 98 115 106 Q134 123 137 157 Q122 172 94 171 Q61 173 48 157 Q57 124 66 106Z', ['#ddc1eb','#a481cd'], '#553c6a'),
+      shape(2, 'M63 113 L54 128 Q42 120 40 109 Q37 101 31 105 Q25 110 28 119 Q36 139 55 145 Q63 139 73 123Z', ['#a380c6','#594087'], '#573b6b'),
+      shape(2, 'M43 121 Q32 119 28 113 L24 117 Q27 127 40 128Z', ['#fff5e4','#e1cde5'], '#594368', 2),
+      shape(2, 'M119 112 Q129 117 138 115 L153 105 Q161 106 160 115 Q147 133 128 134 L119 128Z', ['#a380c6','#594087'], '#573b6b'),
+      shape(2, 'M150 108 Q161 104 165 108 Q171 115 159 121 L152 119Z', dough, '#654652'),
+      shape(2, 'M66 114 Q76 113 85 126 Q100 110 118 112 L123 156 Q104 169 64 160 Q60 152 66 114Z', ['#f7f2e7','#ddc9ec'], '#7c5a91'),
+      shape(2, 'M78 139 Q95 137 112 138 L110 151 Q102 158 88 155 Q78 152 78 139Z', ['#e0c8ed','#bda2d9'], '#89649e', 2),
+      shape(2, 'M92 137 l3 5 6 1 -4 4 1 6 -6 -3 -5 3 1 -6 -4 -4 6 -1Z', ['#fff0a9','#e2b85b'], '#9a6a66', 1.6),
+      shape(0, 'M42 73 Q39 49 62 35 Q91 24 119 39 Q145 52 142 76 Q143 105 113 116 Q78 127 53 105 Q42 94 42 73Z', dough, '#634758'),
+      shape(1, 'M44 70 Q42 53 62 44 Q83 34 119 52 Q132 59 139 72 Q118 68 106 54 Q101 66 86 71 Q89 63 83 59 Q74 73 64 71 Q65 62 61 59 Q56 67 44 70Z', ['#bc9dde','#8063b3'], '#644581'),
+      line(1, 'M62 54 Q79 42 94 49 M106 47 Q119 51 130 60', '#e0c5f1', 2.8),
+      shape(1, 'M48 50 Q54 34 62 29 Q65 12 77 9 Q89 6 95 17 Q98 23 105 21 Q111 19 111 14 Q124 20 119 29 Q113 39 99 39 L129 55Z', ['#a98ada','#58417f'], '#4d3566'),
+      shape(1, 'M41 59 Q52 47 69 43 Q103 36 140 56 Q147 59 145 66 Q139 70 131 67 Q99 52 72 60 Q54 67 42 70 Q32 71 34 64Z', ['#c5a7ed','#8763b9'], '#5d407a'),
+      shape(1, 'M79 20 Q73 33 86 36 Q95 37 99 30 Q89 34 84 26 Q82 23 83 19Z', ['#fff1af','#edc779'], '#9e6f8e', 1.6),
+      line(1, 'M57 54 Q71 47 89 47 M109 49 Q128 54 135 59', '#f2dcfc', 2.6),
+      shape(1, 'M69 74 a13 12 0 1 0 0 24 a13 12 0 1 0 0 -24 M112 73 a13 12 0 1 0 0 24 a13 12 0 1 0 0 -24', '#f7d49d', '#704c91', 3),
+      line(1, 'M82 84 Q91 78 99 83 M55 81 l-8 -2 M125 80 l8 -3', '#704c91', 2.8),
+      shape(1, 'M66 80 a5.5 6.5 0 1 0 0 13 a5.5 6.5 0 1 0 0 -13 M111 79 a5.5 6.5 0 1 0 0 13 a5.5 6.5 0 1 0 0 -13', ['#9b6cbb','#513866'], null),
+      light(1, 'M66 81 h3 v3 h-3Z M111 80 h3 v3 h-3Z'),
+      line(1, 'M84 101 Q91 105 97 100', '#824454', 2.5),
+      light(1, 'M55 97 Q62 93 69 98 Q70 102 63 103 Q56 103 55 97Z M118 96 Q124 92 131 96 Q136 100 128 102 Q121 102 118 96Z', blusher),
+      shape(3, 'M163 100 Q156 93 158 84 Q159 77 155 69 Q153 60 160 54 Q168 48 177 54 Q184 58 184 67 Q184 76 191 79 Q189 91 181 85 Q177 96 172 87 Q166 94 163 100Z', ['#fffdf9','#d6bbed'], '#7d61a4'),
+      shape(3, 'M166 65 a2.8 4 0 1 0 0 8 a2.8 4 0 1 0 0 -8 M177 65 a2.8 4 0 1 0 0 8 a2.8 4 0 1 0 0 -8', '#73528f', null),
+      shape(3, 'M181 99 Q194 92 197 102 Q197 112 184 113 L181 108 Q190 107 191 103 Q188 101 181 105Z', ['#d7b4e7','#946cbc'], '#674f86'),
+      shape(3, 'M151 98 Q169 94 189 97 L184 113 Q175 123 157 116Z', ['#e4c8ef','#9f78c4'], '#674f86'),
+      line(3, 'M157 101 Q169 104 183 101 M163 108 l3 4 4 -4 M175 107 l3 3 3 -4', '#fdf0fc', 2.2),
+      line(3, 'M24 62 v13 M18 68 h12 M174 34 v10 M169 39 h10', '#c79053', 2.5),
+    ],
+  };
+
+  const lime = {
+    id: 'lime-kite-runner', name: ['Lime Kite Runner', 'Pemain Layang-Layang Limau'], accent: '#4e782b', tint: '#edf5dc',
+    detail: ['A zesty cookie with a bright sunshine kite.', 'Biskuit limau dengan layang-layang cerah.'],
+    steps: [
+      ['Sketch a running pose', 'Sketsa pose berlari', 'Start with a tilted cookie face. Bend one leg back and stretch the other forward.', 'Mulai dari wajah biskuit yang agak miring. Tekuk satu kaki ke belakang dan ulurkan kaki lainnya.'],
+      ['Add a lime-slice cap', 'Tambahkan topi irisan limau', 'Draw a lime wedge and its little sections. Add a big grin and shiny eyes.', 'Gambar irisan limau dan sekat-sekatnya. Tambahkan senyum lebar dan mata berkilau.'],
+      ['Draw a scarf and sneakers', 'Gambar syal dan sepatu', 'Let the scarf trail behind. Give the sneakers rounded toes and little stripes.', 'Buat ujung syal menjuntai ke belakang. Gambar ujung sepatu yang bulat dan beri garis kecil.'],
+      ['Add the kite and its string', 'Tambahkan layang-layang dan talinya', 'Draw a tilted diamond. Add a long string and two little bows in the tail.', 'Gambar bentuk wajik yang miring. Tambahkan tali panjang dan dua pita kecil di ekornya.'],
+      commonStep,
+    ],
+    art: [
+      shape(2, 'M82 105 Q105 93 129 118 Q143 128 164 115 Q153 138 132 139 Q108 142 82 117Z', ['#c9e887','#7eae49'], '#5a7243'),
+      line(2, 'M102 109 Q122 124 134 125 Q145 126 156 120', '#e8f69e', 3),
+      shape(0, 'M68 143 Q64 151 51 151 L43 163 Q43 174 53 175 L74 160 L88 151Z', dough, '#744438'),
+      shape(0, 'M84 151 Q93 159 115 169 Q124 174 121 184 Q113 191 105 182 Q91 175 74 166Z', dough, '#744438'),
+      shape(2, 'M48 153 Q47 164 56 169 L50 180 Q33 189 26 179 Q24 171 39 166Z', ['#a4d679','#588f58'], '#4d6846'),
+      shape(2, 'M107 173 Q115 176 122 169 Q142 169 147 179 Q153 188 143 191 Q128 193 111 186Z', ['#a4d679','#588f58'], '#4d6846'),
+      line(2, 'M30 176 Q40 177 48 170 M40 161 l8 5 M114 184 Q133 190 145 184 M125 173 l-1 7 M132 173 l-1 7', '#f5f5db', 2.4),
+      shape(0, 'M61 111 Q73 100 90 105 Q105 113 103 139 Q100 156 82 163 Q66 164 50 150 Q55 122 61 111Z', ['#ffd0a4','#ea866b'], '#795245'),
+      shape(2, 'M55 137 Q72 143 103 133 Q106 147 95 157 Q79 170 50 150Z', ['#ffbf8c','#e37565'], '#8f504b'),
+      line(2, 'M61 150 Q75 158 84 155 M91 142 L85 160 M64 127 Q73 129 85 123', '#af5e53', 2.1),
+      shape(0, 'M58 114 Q44 118 31 109 Q23 103 18 108 Q13 114 22 121 Q39 134 62 127Z', dough, '#795245'),
+      shape(0, 'M88 112 Q107 112 119 99 Q125 94 130 100 Q135 106 126 112 Q111 126 95 127Z', dough, '#795245'),
+      shape(2, 'M91 111 Q96 107 106 108 L113 120 Q105 128 94 128 L85 121Z', ['#ffe2a6','#f0936e'], '#9e6445'),
+      shape(2, 'M56 113 Q63 109 66 116 L63 127 L52 128 Q48 120 50 117Z', ['#ffe2a6','#f0936e'], '#9e6445'),
+      shape(0, 'M21 74 Q25 47 55 37 Q87 27 111 48 Q134 68 116 92 Q101 117 66 117 Q37 115 23 93 Q19 85 21 74Z', dough, '#744638'),
+      shape(1, 'M21 74 Q22 46 47 40 Q72 32 94 43 Q113 53 118 73 Q113 71 104 66 Q97 73 87 60 Q80 82 63 66 Q48 83 36 68 Q29 76 21 74Z', ['#c8e88d','#83af56'], '#618348'),
+      shape(1, 'M40 48 Q42 26 61 15 Q80 5 99 13 Q109 20 112 38 Q88 47 40 48Z', ['#dafa8b','#87bb49'], '#5f7f46'),
+      shape(1, 'M50 41 Q58 20 76 18 Q95 14 102 35 Q78 42 50 41Z', ['#eaf7a9','#b3dc66'], '#7aac52', 2),
+      line(1, 'M76 38 L61 30 M76 38 L72 19 M76 38 L86 19 M76 38 L97 27', '#f5ffcb', 2.7),
+      shape(1, 'M78 41 Q98 34 115 35 Q125 35 126 43 Q121 50 108 50 Q96 49 78 45Z', ['#fff4ae','#edc969'], '#8b8253'),
+      shape(1, 'M39 77 Q43 70 51 73 Q58 75 57 84 Q56 92 49 92 Q39 90 39 77Z M87 73 Q92 68 99 71 Q107 76 104 85 Q101 91 94 90 Q85 89 87 73Z', ['#82a546','#476742'], '#fff9dd', 2.5),
+      light(1, 'M43 76 a2.6 2.6 0 1 0 .1 0Z M91 74 a2.6 2.6 0 1 0 .1 0Z'),
+      shape(1, 'M60 92 Q73 96 84 88 Q84 101 75 104 Q64 106 60 92Z', ['#b95a53','#7d434a'], '#87474b', 2),
+      light(1, 'M63 94 Q73 97 82 91 Q81 96 78 97 Q70 99 63 94Z'),
+      light(1, 'M29 92 Q36 88 43 93 Q46 98 39 99 Q31 99 29 95Z M106 91 Q111 88 116 91 Q117 96 112 98 Q105 98 105 94Z', blusher),
+      shape(2, 'M46 110 Q72 118 96 102 L99 113 Q77 129 50 122Z', ['#e1f595','#9cc559'], '#698743', 2.5),
+      line(2, 'M60 115 Q75 119 84 113', '#f8ffd1', 2.4),
+      line(3, 'M126 99 Q130 84 142 86 Q157 86 166 63', '#736347', 2),
+      shape(3, 'M166 22 L189 44 L167 68 L143 44Z', ['#fff5a1','#eeb95c'], '#8b6f43'),
+      shape(3, 'M166 22 L167 44 L143 44Z', ['#d9ed88','#a2c760'], '#8b8551', 1.8),
+      shape(3, 'M167 44 L189 44 L167 68Z', ['#e5ef9d','#a8cc66'], '#8b8551', 1.8),
+      line(3, 'M166 22 L167 68 M143 44 H189 M167 68 Q170 81 181 78 Q192 78 188 90', '#8b6f43', 2),
+      shape(3, 'M173 75 l-2 7 6 -3 5 4 2 -7 -7 2Z M185 87 l-3 6 6 -2 3 4 3 -6 -6 1Z', ['#ffb9a2','#e9856d'], '#9b654f', 1.5),
+      line(3, 'M132 48 v12 M126 54 h12 M16 43 v10 M11 48 h10 M158 154 v10 M153 159 h10', '#c48b4c', 2.5),
+    ],
+  };
+
+  root.GardenDrawingGuides = { menu: [candy, moon, lime] };
+})(window);

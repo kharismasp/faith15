@@ -1,0 +1,101 @@
+/* This lesson keeps the pupil's own previous solution beside the new work. */
+.layout{grid-template-columns:125px minmax(0,1fr) 210px;gap:20px;max-width:1720px}
+.work-area,.current-work{min-width:0}.garden-intro p{font-size:12px;line-height:1.7}
+.practice-pair{display:grid;gap:20px;align-items:start}
+.practice-pair.has-reference{grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr)}
+.previous-work{position:sticky;top:190px;background:#edf4e7;border:1px solid #c4d3b7;border-radius:15px;padding:19px 15px;min-width:0}
+.previous-work h3{font:500 22px/1.3 'Fraunces',Georgia,serif;margin:12px 0 16px;color:#47603b}
+.previous-work .step-badge{font-size:9px;white-space:normal;line-height:1.5}
+.reference-equation,.reference-step{font-size:23px;line-height:2;text-align:center;overflow-wrap:anywhere}
+.reference-equation{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #cedbc2}
+.reference-step{padding:12px 0;border-bottom:1px solid #d8e2cf;font-size:19px}
+.reference-step .frac{font-size:24px}.reference-note{font-size:12px;line-height:1.7;margin:16px 0 0;color:#586b4d}
+.lesson-clue{background:#f3f5e9;border-radius:11px;padding:13px 16px;margin:0 0 18px;font-size:15px;line-height:1.7;color:#526047}
+.lesson-clue p{margin:3px 0 10px}.lesson-clue p:last-child{margin-bottom:0}
+.lesson-bar{display:grid;grid-template-columns:repeat(var(--parts),1fr);height:25px;border:1px solid #7d8969;max-width:310px;margin:8px auto;background:#fffdf8}
+.lesson-bar i{border-right:1px solid #7d8969}.lesson-bar i:last-child{border:0}.lesson-bar .pink{background:#e9aea3}.lesson-bar .green{background:#b4cca0}
+.bar-arrow{display:block;text-align:center;line-height:1}
+.restore-guide{display:block;margin:20px auto 5px;font-size:13px;text-decoration:underline;text-underline-offset:4px;line-height:1.6}
+.practice-pair.has-reference .question-complete .primary{padding-left:20px;padding-right:20px}
+.has-reference .calculation-step{padding:18px 15px}.has-reference .step-title{gap:8px}.has-reference .step-title h3{font-size:16px}
+.has-reference .factor-line{gap:12px}.has-reference .work-equation{gap:12px}.has-reference .common-field{flex-wrap:wrap;gap:12px}
+.has-reference .calculation-step input{width:59px}.has-reference .answer-frac>span{min-width:59px}.has-reference .work-value{min-width:59px}
+@media(min-width:1600px){.layout{grid-template-columns:150px minmax(0,1fr) 240px;gap:24px}.practice-pair.has-reference{grid-template-columns:minmax(250px,.75fr) minmax(0,1.25fr)}}
+@media(min-width:901px) and (max-width:1199px){.layout{grid-template-columns:110px minmax(0,1fr);gap:18px}.scratch-side{grid-column:2;position:static;display:grid;grid-template-columns:210px 1fr;gap:15px}.paper-heading{grid-column:2;grid-row:1;padding:0}.plain-paper{grid-column:2;grid-row:1;height:330px;margin-top:58px;width:100%}.apple-mission{grid-column:1;grid-row:1;align-self:start}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;max-width:850px;gap:18px}.previous-work{top:285px}.scratch-side{grid-column:1}.practice-pair.has-reference{grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr)}.question-art{width:60px;flex-basis:60px}.question-top{position:static}.previous-work{top:115px}.has-reference .final-equation{gap:10px}}
+@media(max-width:600px){.practice-pair.has-reference{grid-template-columns:1fr}.previous-work{position:static;padding:15px;max-height:260px;overflow:auto}.previous-work h3{font-size:20px;margin:7px 0}.reference-equation{font-size:21px}.reference-step{display:inline-block;vertical-align:middle;padding:9px 12px;border:0;font-size:17px}.reference-note{margin-top:8px}.lesson-clue{font-size:14px;padding:12px}.station-name{font-size:10px}.step-badge{font-size:10px}.question-top{scroll-margin-top:110px}}
+
+.reference-step small{display:block;font-size:12px;line-height:1.6;color:#586b4d;margin-bottom:8px}.reference-step>div{margin:10px 0}
+
+/* Exact, equal-whole fraction models; no image assets or animation needed. */
+.fraction-visual{border:1px solid #cbd6bd;background:#f7f9f0;border-radius:15px;padding:18px;margin:0 0 20px;min-width:0}
+.fraction-visual h3{font:500 21px/1.35 'Fraunces',Georgia,serif;margin:0 0 10px;color:#455f3a}
+.picture-intro,.picture-message,.cut-caption,.combined-picture p{font-size:14px;line-height:1.6;color:#53604b;margin:8px 0 13px}
+.fraction-picture-row{margin:15px 0 19px}.picture-caption{display:flex;align-items:center;gap:11px;font-size:23px;margin:8px 0 10px}.picture-caption .frac{font-size:24px}
+.fraction-strip{display:grid;grid-template-columns:repeat(var(--parts),minmax(0,1fr));height:34px;width:100%;border:2px solid #778568;background:#fffdf8;box-sizing:border-box;overflow:hidden}
+.strip-cell{position:relative;min-width:0;border-right:1.5px solid #778568}.strip-cell:last-child{border-right:0}.strip-cell.new-edge{border-right:1.5px dashed #778568}.strip-cell.pink{background:#e7a69d}.strip-cell.green{background:#abc78e}
+.before-strip{margin-bottom:12px}.before-strip small{display:block;font-size:12px;color:#68765d;margin-bottom:5px}.before-strip .fraction-strip{height:24px}
+.cut-caption{font-size:12px;margin:7px 0}.split-picture{display:block;width:100%;white-space:normal;line-height:1.5;font-size:14px;padding:11px 13px}.picture-message{margin:11px 0 0}.line-key{font-size:11px;color:#6d7864;line-height:1.6;margin:8px 0 0}
+.compact-picture{padding:15px}.compact-picture .picture-message{font-size:12px}.compact-picture .fraction-picture-row{margin-bottom:14px}
+.combined-picture{border-top:1px solid #cad5bb;margin-top:17px;padding-top:6px}.strip-cell.removed{background:#eedbd4}.strip-cell.removed:after,.strip-cell.removed:before{content:'';position:absolute;left:48%;top:0;width:2px;height:100%;background:#79565c;transform:rotate(27deg)}.strip-cell.removed:before{transform:rotate(-27deg)}
+.reference-picture{margin-top:15px}.reference-picture small{display:block;font-size:12px;line-height:1.5;margin:0 0 10px}.reference-picture .fraction-strip{height:24px;margin:9px 0}
+@media(max-width:600px){.fraction-visual{padding:14px}.fraction-visual h3{font-size:20px}.picture-intro{font-size:13px}.fraction-strip{height:32px}}
+
+.visual-takeaway{font-size:14px;line-height:1.7;color:#455b3a;border-top:1px solid #cad5bb;padding-top:12px;margin:15px 0 0}
+
+.numerator-prompt{text-align:center;font-size:22px;line-height:1.5;color:#526047;margin:14px 0}
+
+.after-strip small{display:block;font-size:12px;color:#68765d;margin-bottom:5px}.before-strip .fraction-strip{height:34px}
+
+.independent-paper{margin:18px 0 22px;min-width:0}
+.independent-paper .paper-heading{padding:0 0 10px;grid-column:auto;grid-row:auto}
+.independent-paper .paper-heading strong{font-size:18px}
+.independent-paper .paper-heading span{font-size:12px;line-height:1.6}
+.independent-paper .plain-paper{width:100%;height:290px;min-height:290px!important;margin:0;grid-column:auto;grid-row:auto;box-sizing:border-box;border:1px solid #778069;background:#fff}
+.trail .station-name{white-space:normal;line-height:1.4;overflow-wrap:normal}
+@media(min-width:901px) and (max-width:1199px){.scratch-side{display:block}.apple-mission{max-width:240px}}
+@media(max-width:600px){.independent-paper .plain-paper{height:260px;min-height:260px!important}.trail .station-name{font-size:9px}}
+
+/* Scratch paper for finding the first shared landing. */
+.jump-paper {
+  background: #f2f5eb;
+  border: 1px solid #d8e3d1;
+  border-radius: .9rem;
+  padding: .8rem;
+  margin: .5rem 0 .85rem;
+}
+.jump-paper summary { cursor: pointer; font-weight: 700; color: #3c5f47; }
+.jump-paper p { color: #465849; font-size: .95rem; line-height: 1.5; margin: .6rem 0; }
+.jump-row {
+  display: grid;
+  grid-template-columns: minmax(2.2rem,auto) minmax(1rem,auto) repeat(5,minmax(0,1fr));
+  align-items: center;
+  gap: .32rem;
+  margin: .45rem 0;
+}
+.jump-size,.jump-start { text-align: center; font-weight: 700; }
+.jump-size { background: #dfead7; color: #385942; border-radius: .45rem; padding: .35rem .18rem; }
+.jump-row input {
+  width: 100%;
+  min-width: 0;
+  height: 2.3rem;
+  border: 1px dashed #95a795;
+  background: #fff;
+  border-radius: .4rem;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.jump-row input:focus-visible { outline: 2px solid #537b60; outline-offset: 1px; }
+.current-work .plain-paper { min-height: 8rem; }
+
+.table-focus {
+  display: inline-block;
+  padding: .28rem .55rem;
+  background: #f7ebca;
+  border: 1px solid #d7c79a;
+  border-radius: .45rem;
+  color: #5d4827;
+  font-weight: 700;
+}
